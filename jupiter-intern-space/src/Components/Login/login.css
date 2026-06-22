@@ -1,90 +1,484 @@
-/* Full page gradient background */
-.login-bg {
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════════════════
+   PAGE — soft light workspace theme (dashboard-matched)
+══════════════════════════════════════════════════════════════════ */
+.login-page {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(99, 179, 237, 0.20) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(167, 139, 250, 0.15) 0%, transparent 55%),
+    linear-gradient(160deg, #eef4fb 0%, #e8f0fb 35%, #ede8fb 65%, #f0f4ff 100%);
+  position: relative;
+  overflow: hidden;
 }
 
-/* White box in center */
-.form-box {
-  padding: 35px;
-  width: 100%;
-  max-width: 400px;
+/* ── Grid overlay ─────────────────────────────────────────────── */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 155, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 155, 220, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
 }
 
-/* Tab toggle buttons */
-.tab-toggle .btn {
-  width: 50%;
-  border: no;
+/* ── Glowing orbs ───────────────────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: orbFloat 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 480px;
+  height: 480px;
+  background: #93c5fd;
+  top: -130px;
+  left: -130px;
+  animation-duration: 12s;
+}
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+  background: #c4b5fd;
+  bottom: -100px;
+  right: -80px;
+  animation-duration: 9s;
+  animation-delay: 2s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: #bae6fd;
+  top: 40%;
+  left: 45%;
+  animation-duration: 7s;
+  animation-delay: 1s;
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(24px, -24px) scale(1.07);
+  }
+}
+
+/* ── Floating particles ──────────────────────────────────────────── */
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  background: rgba(99, 155, 220, 0.5);
+  border-radius: 50%;
+  animation: particleRise linear infinite;
+  pointer-events: none;
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-100vh) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SCENE LAYOUT  — avatar LEFT, card RIGHT, both centred vertically
+══════════════════════════════════════════════════════════════════ */
+.login-scene {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /* vertically centre both children */
+  justify-content: center;
+  gap: 40px;
+  width: 95vw;
+  max-width: 1000px;
+  min-height: 80vh;
+  padding: 32px 0;
+  perspective: 1500px;
+}
+
+/* Flip animation for navigation */
+.login-card.flipping {
+  animation: flipOut 0.6s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes flipOut {
+  0% {
+    transform: rotateY(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotateY(-90deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   AVATAR TRACK & MOONWALK
+   — tall track so avatar fills the page height beside the card
+══════════════════════════════════════════════════════════════════ */
+.avatar-track {
+  position: relative;
+  width: 200px;
+  flex-shrink: 0;
+  /* Let the track match whatever height the card produces */
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  /* avatar stands on the "floor" */
+  overflow: visible;
+}
+
+/* Avatar slides from far left → resting position */
+.avatar-mover {
+  position: relative;
+  /* changed from absolute so flex works */
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  display: flex;
+  align-items: flex-end;
+  transition: none;
+}
+
+/* Phase: walking */
+.avatar-mover.phase-walking {
+  position: absolute;
+  animation: moonwalkSlide 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Phase: arrived / idle */
+.avatar-mover.phase-arrived,
+.avatar-mover.phase-idle {
+  position: relative;
+  animation: none;
+  transform: translateX(0);
+}
+
+@keyframes moonwalkSlide {
+  from {
+    transform: translateX(calc(-100vw - 200px));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ── Avatar SVG — LARGE, fills card height ───────────────────────── */
+.avatar-svg {
+  width: 200px;
+  height: 420px;
+  /* big enough to look "full-page" */
+  overflow: visible;
+  filter: drop-shadow(0 12px 30px rgba(99, 155, 220, 0.35));
+}
+
+/* Moonwalk leg animation */
+.avatar-svg.phase-walking .leg-l {
+  transform-origin: 44px 105px;
+  animation: moonL 0.55s ease-in-out infinite alternate;
+}
+
+.avatar-svg.phase-walking .leg-r {
+  transform-origin: 56px 105px;
+  animation: moonR 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes moonL {
+  0% {
+    transform: rotate(20deg) translateX(4px);
+  }
+
+  50% {
+    transform: rotate(0deg) translateX(8px);
+  }
+
+  100% {
+    transform: rotate(-18deg) translateX(0px);
+  }
+}
+
+@keyframes moonR {
+  0% {
+    transform: rotate(-18deg) translateX(0px);
+  }
+
+  50% {
+    transform: rotate(0deg) translateX(8px);
+  }
+
+  100% {
+    transform: rotate(20deg) translateX(4px);
+  }
+}
+
+/* Arms swing while walking */
+.avatar-svg.phase-walking .arm-l {
+  transform-origin: 35px 62px;
+  animation: armSwingL 0.55s ease-in-out infinite alternate;
+}
+
+.avatar-svg.phase-walking .arm-r {
+  transform-origin: 65px 62px;
+  animation: armSwingR 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes armSwingL {
+  from {
+    transform: rotate(-20deg);
+  }
+
+  to {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes armSwingR {
+  from {
+    transform: rotate(15deg);
+  }
+
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+/* Arrived: right arm raises */
+.avatar-svg.phase-arrived .arm-r,
+.avatar-svg.phase-idle .arm-r {
+  transform-origin: 65px 62px;
+  animation: raiseArm 0.4s ease-out forwards;
+}
+
+@keyframes raiseArm {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-60deg);
+  }
+}
+
+/* Idle: gentle breathing bob */
+.avatar-svg.phase-idle {
+  animation: idleBob 2.5s ease-in-out infinite;
+}
+
+@keyframes idleBob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LOGIN CARD — slides in from right after "arrived"
+══════════════════════════════════════════════════════════════════ */
+.login-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(147, 197, 253, 0.40);
+  border-radius: 20px;
+  padding: 44px 40px;
+  width: 420px;
+  max-width: 90vw;
+  box-shadow:
+    0 24px 60px rgba(99, 155, 220, 0.15),
+    0 0 0 1px rgba(196, 181, 253, 0.12) inset;
+  /* Hidden until avatar arrives */
+  opacity: 0;
+  transform: translateX(80px) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.login-card.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: all;
+}
+
+/* ── Card text ───────────────────────────────────────────────────── */
+.card-title {
+  color: #1e3a5f;
+  font-size: 1.1rem;
+}
+
+.card-subtitle {
+  color: #4a7abf;
+  font-weight: 500;
+}
+
+.field-label {
   font-weight: 600;
-  padding: 10px;
-  border: none;
+  font-size: 0.84rem;
+  color: #4a7abf;
+  margin-bottom: 6px;
 }
 
-.btn-gradient,
-.btn.btn-gradient,
-.btn.btn-outline-secondary {
-  background: linear-gradient(to right, #d84ef7, #fa7fb4);
-  color: black;
-  width: 3em;
-  border: none;
+.text-light-muted {
+  color: #6b8db0;
+  font-size: 0.88rem;
 }
 
-.gradient-btn {
-  background: linear-gradient(to right, #d84ef7, #fa7fb4);
-  border: none;
-  width: 3em;
-  font-weight: bold;
-  color: black;
-  transition: 0.3s ease;
+/* ══════════════════════════════════════════════════════════════════
+   INPUTS  — icon fits neatly inside the box (same height as input)
+══════════════════════════════════════════════════════════════════ */
+
+/* Icon box — flush with input height, icon centered */
+.dark-icon {
+  background: rgba(99, 155, 220, 0.10) !important;
+  border-color: rgba(99, 155, 220, 0.30) !important;
+  color: #4a7abf;
+  border-radius: 8px 0 0 8px !important;
+  /* Keep auto width; never taller than the sibling input */
+  padding: 0 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.9rem !important;
+  /* icon stays compact */
+  line-height: 1 !important;
 }
 
-.gradient-btn:hover {
-  opacity: 0.9;
+/* Ensure icon-wrapper and input share identical height */
+.input-group .input-group-text.dark-icon,
+.input-group .dark-input {
+  height: 44px !important;
+  box-sizing: border-box;
 }
 
-.signup-link {
-  color: #fa7fb4;
-  text-decoration: none;
-  font-weight: 500;
+.dark-input {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border-color: rgba(99, 155, 220, 0.25) !important;
+  color: #1e3a5f !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 0 14px !important;
+  /* no vertical padding — height is fixed */
+  flex: 1;
 }
 
-.signup-link:hover {
-  text-decoration: underline;
+.dark-input::placeholder {
+  color: #93b8d8;
 }
 
-.form-label {
-  font-weight: 500;
-  color: black;
+.dark-input:focus {
+  background: #ffffff !important;
+  border-color: #63b3ed !important;
+  box-shadow: 0 0 0 3px rgba(99, 180, 237, 0.20) !important;
+  color: #1e3a5f !important;
 }
 
-.form-control {
+/* ── Button ──────────────────────────────────────────────────────── */
+.login-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 60%, #8b5cf6 100%) !important;
+  border: none !important;
+  font-weight: 700;
+  color: white !important;
+  padding: 12px;
   border-radius: 10px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
-#forgot-link {
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.50);
+  opacity: 0.95;
+}
+
+/* ── Links ───────────────────────────────────────────────────────── */
+.forgot-btn {
+  color: #6366f1 !important;
+  font-size: 0.88rem;
+}
+
+.forgot-btn:hover {
+  color: #8b5cf6 !important;
+}
+
+.signup-link-dark {
+  color: #3b82f6;
   text-decoration: none;
-  color: black;
-  margin-left: 6em;
+  transition: color 0.2s;
 }
 
-#forgot-link :hover {
-  color: black;
-  cursor: pointer;
-}
-/* Add this class for wider form during signup */
-.form-box.signup-mode {
-  max-width: 900px; /* Wider width for 3 fields per row */
+.signup-link-dark:hover {
+  color: #6366f1;
 }
 
-/* Keep existing base form-box styles */
-.form-box {
-  padding: 35px;
-  border-radius: 16px;
-  width: 100%;
-  max-width: 400px; /* default for login */
+/* ── Checkbox ────────────────────────────────────────────────────── */
+.form-check-label {
+  color: #6b8db0;
+  font-size: 0.88rem;
 }
-#login-btn {
-  color: black;
+
+.form-check-input:checked {
+  background-color: #6366f1;
+  border-color: #6366f1;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════════ */
+@media (max-width: 720px) {
+  .login-scene {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    gap: 16px;
+    min-height: unset;
+  }
+
+  .avatar-track {
+    width: 120px;
+    height: 220px;
+    align-self: auto;
+  }
+
+  .avatar-svg {
+    width: 120px;
+    height: 240px;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 28px 20px;
+  }
 }

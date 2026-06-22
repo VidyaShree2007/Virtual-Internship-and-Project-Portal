@@ -1,0 +1,19 @@
+/* Push content below fixed navbar */
+.outcomes-container {
+  margin-top: 90px;
+}
+
+/* 📄 Outcome Card */
+.outcome-card {
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.outcome-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-weight: 600;
+}

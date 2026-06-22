@@ -122,7 +122,7 @@ const InternManagement = () => {
             onClick={handleAddIntern}
             id="add-btn"
           >
-            Add Intern
+           + Add Intern
           </button>
         </div>
 
@@ -130,7 +130,7 @@ const InternManagement = () => {
           type="text"
           id="Search-bar"
           className="form-control mb-3"
-          placeholder="Search by Intern Name"
+          placeholder="🔍 Search by Intern Name"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -160,18 +160,18 @@ const InternManagement = () => {
                 <td>{intern.yearOfStudy}</td>
                 <td>
                   <button
-                    className="btn btn-sm btn-primary me-2"
+                    className="btn btn-sm btn-outline-primary me-2"
                     id="btn-update"
                     onClick={() => handleUpdateIntern(intern)}
                   >
-                    Update
+                  ✎ Edit
                   </button>
                   <button
-                    className="btn btn-sm btn-danger"
+                    className="btn btn-sm btn-outline-danger"
                     id="btn-delete"
                     onClick={() => handleDeleteIntern(intern.id)}
                   >
-                    Delete
+                   🗑 Delete
                   </button>
                 </td>
               </tr>

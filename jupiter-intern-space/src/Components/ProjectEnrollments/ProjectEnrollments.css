@@ -1,0 +1,77 @@
+/* Push content below fixed navbar */
+.project-enrollment-container {
+  margin-top: 90px;
+}
+
+/* 🧩 Card Styling */
+.project-card {
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-title {
+  font-weight: 600;
+}
+
+/* Payment Modal Styling */
+.payment-modal-content {
+  background-color: #f2f2f2;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+.payment-input-group label {
+  margin-bottom: 5px;
+  display: block;
+  font-weight: 500;
+}
+
+.payment-input-group input[type=text],
+.payment-input-group input[type=number] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.icon-container {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.icon-container i {
+  margin-right: 10px;
+}
+
+.scanner-container {
+  text-align: center;
+  padding: 20px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-placeholder {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-placeholder img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

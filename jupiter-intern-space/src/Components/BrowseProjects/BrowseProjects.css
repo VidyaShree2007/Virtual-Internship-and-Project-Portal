@@ -1,0 +1,98 @@
+/* Push content below fixed navbar */
+.browse-projects-container {
+  margin-top: 90px;
+  padding-bottom: 40px;
+}
+
+.browse-projects-container h2 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* 🔍 Search Bar Styling */
+.form-control {
+  max-width: 420px;
+  height: 38px;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  padding-left: 15px;
+  border: 1px solid #dee2e6;
+  margin-bottom: 30px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+}
+
+/* 🧩 Card Styling */
+.project-card {
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: white;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-color: #28a745;
+}
+
+.project-card .card-title {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.project-card .card-text {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* 🎯 Enroll Button */
+.btn {
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-success {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-outline-success:hover:not(:disabled) {
+  background-color: #28a745;
+  border-color: #28a745;
+  color: white;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  color: #6c757d;
+  border-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.text-center {
+  padding: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.text-danger {
+  color: #dc3545;
+  font-weight: 500;
+}

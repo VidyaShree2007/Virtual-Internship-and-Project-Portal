@@ -21,8 +21,8 @@ public class InternshipEnrollmentController {
     // ✅ Enroll user in internship
     @PostMapping("/enroll")
     public ResponseEntity<?> enrollInternship(
-            @RequestParam Long userId,
-            @RequestParam Long internshipId
+            @RequestParam("userId") Long userId,
+            @RequestParam("internshipId") Long internshipId
     ) {
         // 🚫 Prevent duplicate enrollment
         if (enrollmentRepository
@@ -54,8 +54,8 @@ public class InternshipEnrollmentController {
     // 🔄 Update enrollment status (Admin)
     @PutMapping("/{id}/status")
     public ResponseEntity<?> updateStatus(
-            @PathVariable Long id,
-            @RequestParam String status
+            @PathVariable("id") Long id,
+            @RequestParam("status") String status
     ) {
         return enrollmentRepository.findById(id)
                 .map(enrollment -> {
@@ -69,7 +69,7 @@ public class InternshipEnrollmentController {
     // 📋 Get user enrollments
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<InternshipEnrollment>> getUserEnrollments(
-            @PathVariable Long userId
+            @PathVariable("userId") Long userId
     ) {
         return ResponseEntity.ok(
                 enrollmentRepository.findByUserId(userId)
@@ -79,7 +79,7 @@ public class InternshipEnrollmentController {
     // 📋 Get enrolled internship IDs
     @GetMapping("/user/{userId}/internship-ids")
     public ResponseEntity<List<Long>> getUserEnrolledInternshipIds(
-            @PathVariable Long userId
+            @PathVariable("userId") Long userId
     ) {
         return ResponseEntity.ok(
                 enrollmentRepository.findEnrolledInternshipIdsByUserId(userId)

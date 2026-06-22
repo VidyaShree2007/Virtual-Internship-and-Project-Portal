@@ -54,9 +54,11 @@ th {
   cursor: pointer;
 }
 
-.update-btn {
-  background-color: #1e90ff;
-  color: white;
+.edit-btn {
+  background-color: transparent;
+  border: 1ps solid #1e90ff;
+  color: #1e90ff;
+  padding: 6px 12px;
 }
 
 .delete-btn {
@@ -133,10 +135,24 @@ th {
   border-radius: 4px;
 }
 #add-btn {
-  background-color: #28a745;
+  background-color: #1e90ff;
   color: white;
-  width: 10em;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
 }
+
+#add-btn:hover {
+  background-color: #218838;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
 #btn-update {
   margin-bottom: 5px;
 }

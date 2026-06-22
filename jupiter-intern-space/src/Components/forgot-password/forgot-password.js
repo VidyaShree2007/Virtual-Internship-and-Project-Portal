@@ -14,13 +14,8 @@ function ForgotPassword() {
   const handleSendOTP = async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams();
-      params.append("email", email);
-
-      const res = await axios.post("http://localhost:8080/otp/send", params, {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
+      const res = await axios.post("http://localhost:8080/otp/send", {
+        email: email,
       });
 
       setMessage(res.data.message || "OTP sent to your email-Id!");
@@ -34,14 +29,9 @@ function ForgotPassword() {
   const handleVerifyOTP = async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams();
-      params.append("email", email);
-      params.append("otp", otp);
-
-      const res = await axios.post("http://localhost:8080/otp/verify", params, {
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
+      const res = await axios.post("http://localhost:8080/otp/verify", {
+        email: email,
+        otp: otp,
       });
 
       setMessage(res.data.message || "OTP verified!");
@@ -55,17 +45,11 @@ function ForgotPassword() {
   const handleResetPassword = async () => {
     setLoading(true);
     try {
-      const params = new URLSearchParams();
-      params.append("email", email);
-      params.append("newPassword", newPassword);
-
       const res = await axios.put(
         "http://localhost:8080/users/reset-password",
-        params,
         {
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
+          email: email,
+          newPassword: newPassword,
         }
       );
 

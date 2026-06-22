@@ -128,18 +128,19 @@ const CollegeManagement = () => {
         <Navbar />
       </div>
 
-      <div className="main-content">
+      <div className="main-content p-4">
+        <div className="d-flex justify-content-between align-items-center mb-3"></div>
         <div className="header">
           <h1>College Management</h1>
-          <button className="add-btn" onClick={handleAddCollege}>
-            Add College
+          <button className="btn btn-success" id="add-btn" onClick={handleAddCollege}>
+           + Add College
           </button>
         </div>
 
         <input
           type="text"
           className="search-bar"
-          placeholder="Search by College Name"
+          placeholder="🔍 Search by College Name"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -163,17 +164,17 @@ const CollegeManagement = () => {
                 <td>{college.status || "-"}</td>
                 <td>
                   <button
-                    className="btn btn-sm btn-primary me-2"
+                    className="btn btn-sm btn-outline-primary me-2"
                     id="update-btn"
                     onClick={() => handleUpdateCollege(college)}
                   >
-                    Update
+                  ✎ Edit
                   </button>
                   <button
-                    className="btn btn-sm btn-danger"
+                    className="btn btn-sm btn-outline-danger"
                     onClick={() => handleDeleteCollege(college.id)}
                   >
-                    Delete
+                  🗑 Delete
                   </button>
                 </td>
               </tr>

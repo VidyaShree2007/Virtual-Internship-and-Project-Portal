@@ -1,37 +1,20 @@
 package Jupiter_Intern_Space_api.Controller;
 
 import Jupiter_Intern_Space_api.service.OTPService;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.core.JsonProcessingException;
 
-import java.util.List;
 import java.util.Map;
 
-@CrossOrigin
 @RestController
 @RequestMapping("/otp")
-public class otpcontroller {
+@CrossOrigin(origins = "http://localhost:3000")
+public class otpcontroller { @Autowired private OTPService otpService;
 
-    @Autowired
-    private OTPService otpService;
-
-    // Endpoint to request OTP
     @PostMapping("/send")
-    public String sendOTP(@RequestParam String email) {
-        otpService.sendOTP(email);
-        return "OTP sent to your email";
-    }
-
-    // Endpoint to verify OTP
+    public String sendOTP(@RequestBody Map<String, String> request) { otpService.sendOTP(request.get("email")); return "OTP sent"; }
     @PostMapping("/verify")
-    public String verifyOTP(@RequestParam String email, @RequestParam String otp) {
-        boolean isVerified = otpService.verifyOTP(email, otp);
-        return isVerified ? "OTP verified successfully" : "Invalid or expired OTP";
-    }
-
-}
-
+    public String verifyOTP(@RequestBody Map<String, String> request) { boolean verified = otpService.verifyOTP( request.get("email"),
+            request.get("otp")
+    );
+        return verified ? "OTP verified" : "Invalid OTP"; } }

@@ -106,7 +106,7 @@ const InternshipTechnologies = () => {
             onClick={handleAddTechnology}
             id="add-btn"
           >
-            Add Technology
+           + Add Technology
           </button>
         </div>
 
@@ -114,7 +114,7 @@ const InternshipTechnologies = () => {
           type="text"
           id="Search-bar"
           className="form-control mb-3"
-          placeholder="Search by Technology Name"
+          placeholder="🔍 Search by Technology Name"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -135,16 +135,16 @@ const InternshipTechnologies = () => {
                 <td>
                   <div className="d-flex gap-2">
                     <button
-                      className="btn btn-sm btn-primary"
+                      className="btn btn-sm btn-outline-primary"
                       onClick={() => handleUpdateTechnology(tech)}
                     >
-                      Update
+                     ✎ Edit
                     </button>
                     <button
-                      className="btn btn-sm btn-danger"
+                      className="btn btn-sm btn-outline-danger"
                       onClick={() => handleDeleteTechnology(tech.id)}
                     >
-                      Delete
+                      🗑 Delete
                     </button>
                   </div>
                 </td>

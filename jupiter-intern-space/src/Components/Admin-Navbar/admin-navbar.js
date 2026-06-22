@@ -12,6 +12,7 @@ import {
   Menu,
   X,
   Briefcase,
+  CreditCard,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -64,18 +65,21 @@ const Navbar = () => {
             label="Dashboard"
             isOpen={isOpen}
           />
+
           <NavItem
             to="/college-management"
             icon={<BookOpen size={20} />}
             label="College Management"
             isOpen={isOpen}
           />
+
           <NavItem
             to="/intern-management"
             icon={<Users size={20} />}
             label="Intern Management"
             isOpen={isOpen}
           />
+
           <NavItem
             to="/internship-technologies"
             icon={<Monitor size={20} />}
@@ -83,11 +87,19 @@ const Navbar = () => {
             isOpen={isOpen}
           />
 
-          {/* ✅ Internship Programs */}
+          {/* Internship Programs */}
           <NavItem
             to="/internship-programs"
             icon={<Briefcase size={20} />}
             label="Internship Programs"
+            isOpen={isOpen}
+          />
+
+          {/* Internship Outcomes */}
+          <NavItem
+            to="/internship-outcomes"
+            icon={<FileText size={20} />}
+            label="Internship Outcomes"
             isOpen={isOpen}
           />
 
@@ -97,12 +109,22 @@ const Navbar = () => {
             label="Academic Projects"
             isOpen={isOpen}
           />
+
           <NavItem
             to="/academic-workshops"
             icon={<Video size={20} />}
             label="Academic Workshops"
             isOpen={isOpen}
           />
+
+          <NavItem
+            to="/payment-management"
+            icon={<CreditCard size={20} />}
+            label="Payment Management"
+            isOpen={isOpen}
+          />
+
+
           <NavItem
             to="/certificate-management"
             icon={<Award size={20} />}

@@ -18,8 +18,8 @@ public class InternshipOutcome {
     @Column(nullable = false)
     private String internshipTitle;
 
-    @Column(length = 1000)
-    private String description;
+    @Column(nullable = false)
+    private String documentType; // pdf, docx, image, etc.
 
     @Column(name = "document_file_path", length = 500)
     private String document;

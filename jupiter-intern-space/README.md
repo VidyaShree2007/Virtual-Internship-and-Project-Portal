@@ -1,95 +1,70 @@
-# 🎨 Jupiter Intern Space — Frontend
+# Getting Started with Create React App
 
-React frontend for the Virtual Internship and Project Portal.
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
----
+## Available Scripts
 
-## 🛠 Tech Stack
+In the project directory, you can run:
 
-- **React 19.1.0** — UI framework
-- **React Router DOM 7.5.3** — Client-side routing and navigation
-- **Bootstrap 5.3.6** — Responsive CSS framework
-- **React Bootstrap 2.10.9** — Bootstrap components for React
-- **Axios 1.9.0** — HTTP client for REST API calls
-- **Lucide React** — Modern icon library
-- **React Icons** — Additional icons
+### `npm start`
 
----
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-## 📁 Component Structure
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
 
-```
-src/Components/
-├── Admin-Navbar/              # Admin navigation bar
-├── BrowseInternships/         # Browse & search internships
-├── Dashboard/                 # Admin dashboard with analytics
-├── Intern-Navbar/             # Intern navigation bar
-├── Intern-dashboard/          # Intern home dashboard
-├── Internship/                # Internship details & management
-├── InternshipEnrollments/     # Enrollment tracking & management
-├── Login/                     # Login & registration pages
-├── certificate-management/    # Certificate generation & download
-├── college-management/        # College CRUD operations
-├── forgot-password/           # Password recovery with OTP
-├── intern-management/         # Intern profile & resume builder
-└── internship-technologies/   # Technology category management
-```
+### `npm test`
 
----
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-## ⚙️ Prerequisites
+### `npm run build`
 
-| Software | Version | Download |
-|---|---|---|
-| Node.js | v18+ (LTS) | [nodejs.org](https://nodejs.org/) |
-| npm | v9+ | Included with Node.js |
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
----
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-## 🚀 How to Run
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### 1. Install Dependencies
+### `npm run eject`
 
-```bash
-cd jupiter-intern-space
-npm install
-```
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-### 2. Start Development Server
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-```bash
-npm start
-```
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-The app will open at **http://localhost:3000**
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-> **Note:** Make sure the backend API is running on `http://localhost:8080` before starting the frontend.
+## Learn More
 
----
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-## 📦 Available Scripts
+To learn React, check out the [React documentation](https://reactjs.org/).
 
-| Command | Description |
-|---|---|
-| `npm start` | Start development server on port 3000 |
-| `npm test` | Run test suite |
-| `npm run build` | Create production build in `/build` folder |
-| `npm run eject` | Eject from Create React App (irreversible) |
+### Code Splitting
 
----
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-## 🏗 Build for Production
+### Analyzing the Bundle Size
 
-```bash
-npm run build
-```
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
 
-The optimized production build will be created in the `build/` folder, ready for deployment.
+### Making a Progressive Web App
 
----
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-## 📌 Notes
+### Advanced Configuration
 
-- The frontend communicates with the backend at `http://localhost:8080`
-- Bootstrap and React Bootstrap handle responsive layout
-- Axios is used for all API calls to the Spring Boot backend
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run build` fails to minify
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

@@ -30,10 +30,10 @@ public class OTPService {
 
     // Send OTP Email
     public void sendOTP(String email) {
+        email = email.trim().toLowerCase();   // ⭐ normalize
+
         String otp = generateOTP();
         otpCache.put(email, otp);
-        System.out.println("generated new otp");
-        System.out.println(otpCache);
         otpExpiry.put(email, System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(5)); // OTP expiry time (5 mins)
 
         // Send email with OTP

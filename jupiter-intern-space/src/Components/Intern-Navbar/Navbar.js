@@ -64,18 +64,26 @@ const Navbar = () => {
                 </a>
               </li>
 
+              {/* ✅ My Internship Documents */}
+              <li className="nav-item">
+                <a className="nav-link" href="/intern-Outcomes">
+                  <i className="bi bi-file-earmark-arrow-down me-2"></i>
+                  Internship Outcomes
+                </a>
+              </li>
+
               {/* Placeholder Features */}
               <li className="nav-item">
-                <a className="nav-link" href="#">
+                <a className="nav-link" href="/browse-projects">
                   <i className="bi bi-kanban me-2"></i>
                   Browse Projects
                 </a>
               </li>
 
               <li className="nav-item">
-                <a className="nav-link" href="#">
+                <a className="nav-link" href="/my-projects">
                   <i className="bi bi-clipboard-check me-2"></i>
-                  Project Enrollment
+                  Project Enrollments
                 </a>
               </li>
 
