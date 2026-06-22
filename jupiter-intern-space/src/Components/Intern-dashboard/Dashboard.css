@@ -1,0 +1,82 @@
+/* General Card Styling */
+.card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  background-color: #f8f9fc;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.resource-block,
+.task-block,
+.attendance-block {
+  background-color: #f1f4ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.task-block.submitted {
+  background-color: #d4edda;
+}
+
+.task-block.pending {
+  background-color: #fff3cd;
+}
+
+.attendance-block.absent {
+  background-color: #f8d7da;
+}
+
+.badge {
+  font-size: 0.8rem;
+}
+
+.overview-card,
+.resource-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.overview-card:hover,
+.resource-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Quick Links */
+.quick-links a {
+  display: block;
+  padding: 8px 0;
+  text-decoration: none;
+  font-weight: 500;
+  color: #0d6efd;
+}
+
+.quick-links a:hover {
+  text-decoration: underline;
+}
+
+/* Notifications */
+.notification {
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.notification.info {
+  background-color: #e7f3ff;
+  border-left: 5px solid #0d6efd;
+}
+
+.notification.warning {
+  background-color: #fff3cd;
+  border-left: 5px solid #ffc107;
+}

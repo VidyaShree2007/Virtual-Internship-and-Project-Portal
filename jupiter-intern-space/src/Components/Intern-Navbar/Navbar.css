@@ -1,0 +1,52 @@
+/* Custom Navbar */
+.custom-navbar {
+  width: 100%; /* Full width of the page */
+  height: 60px; /* Standard navbar height */
+  background-color: #1c4d8d;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 0 20px; /* Add some horizontal padding */
+  z-index: 1030; /* Stay above other content */
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: white !important;
+}
+
+.navbar-toggler {
+  border: none;
+  color: white;
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: bold;
+}
+
+.nav-link.active {
+  font-weight: bold;
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid #ddd;
+}
+
+.dropdown-menu {
+  min-width: 180px;
+}
+
+.btn-outline-success {
+  border-radius: 0.25rem;
+}
+#offcanvasNavbar {
+  background-color: #1c4d8d;
+}
+.offcanvas-title {
+  color: white;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+.btn-close {
+  background-color: white;
+}

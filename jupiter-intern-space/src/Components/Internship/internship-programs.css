@@ -1,0 +1,46 @@
+/* Header layout */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Smaller search */
+.search-input {
+  width: 220px;
+}
+
+/* Smaller add button */
+.add-btn {
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+/* Status badges */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.Upcoming {
+  background: #e3f2fd;
+  color: #0d6efd;
+}
+
+.status-badge.Open {
+  background: #e6f4ea;
+  color: #198754;
+}
+
+.status-badge.Closed {
+  background: #fdecea;
+  color: #dc3545;
+}

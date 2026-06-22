@@ -1,0 +1,90 @@
+/* Full page gradient background */
+.login-bg {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* White box in center */
+.form-box {
+  padding: 35px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Tab toggle buttons */
+.tab-toggle .btn {
+  width: 50%;
+  border: no;
+  font-weight: 600;
+  padding: 10px;
+  border: none;
+}
+
+.btn-gradient,
+.btn.btn-gradient,
+.btn.btn-outline-secondary {
+  background: linear-gradient(to right, #d84ef7, #fa7fb4);
+  color: black;
+  width: 3em;
+  border: none;
+}
+
+.gradient-btn {
+  background: linear-gradient(to right, #d84ef7, #fa7fb4);
+  border: none;
+  width: 3em;
+  font-weight: bold;
+  color: black;
+  transition: 0.3s ease;
+}
+
+.gradient-btn:hover {
+  opacity: 0.9;
+}
+
+.signup-link {
+  color: #fa7fb4;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.form-label {
+  font-weight: 500;
+  color: black;
+}
+
+.form-control {
+  border-radius: 10px;
+}
+
+#forgot-link {
+  text-decoration: none;
+  color: black;
+  margin-left: 6em;
+}
+
+#forgot-link :hover {
+  color: black;
+  cursor: pointer;
+}
+/* Add this class for wider form during signup */
+.form-box.signup-mode {
+  max-width: 900px; /* Wider width for 3 fields per row */
+}
+
+/* Keep existing base form-box styles */
+.form-box {
+  padding: 35px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px; /* default for login */
+}
+#login-btn {
+  color: black;
+}
