@@ -11,6 +11,6 @@ public interface InternshipOutcomeRepository extends JpaRepository<InternshipOut
 
     List<InternshipOutcome> findByInternshipTitle(String internshipTitle);
 
-    List<InternshipOutcome> findByStatus(String status);
+
 }
 
